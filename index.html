@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stan na dan Kalin – Bugojno</title>
+  <meta name="description" content="Stan na dan Kalin – Bugojno. Privatna rezervacija, dostupnost, sigurno plaćanje karticom ili PayPal, check-in informacije i preporuke." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2f;
+      --text:#e9eefc;
+      --muted:#b8c3e6;
+      --accent:#f0c24b;
+      --accentText:#1a1407;
+      --border:rgba(255,255,255,.12);
+      --shadow:0 18px 50px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:980px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(110,168,255,.18), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(240,194,75,.14), transparent 55%),
+        linear-gradient(180deg,#070b14,var(--bg));
+      line-height:1.5;
+    }
+    a{color:inherit}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(7,11,20,.66);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:12px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+      font-weight:800;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, rgba(110,168,255,.92), rgba(240,194,75,.92));
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .menu{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .menu a{
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid transparent;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .menu a:hover{border-color:var(--border); color:var(--text)}
+    .lang{
+      display:flex; gap:6px; align-items:center;
+      margin-left:6px;
+    }
+    .lang button{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      padding:8px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:13px;
+    }
+    .lang button.active{
+      background: var(--accent);
+      color: var(--accentText);
+      border-color: rgba(240,194,75,.6);
+    }
+
+    main{max-width:var(--max); margin:0 auto; padding:22px 18px 60px}
+    .hero{
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background: rgba(17,26,47,.72);
+      box-shadow: var(--shadow);
+      padding:24px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(700px 250px at 25% 0%, rgba(110,168,255,.16), transparent 60%),
+                  radial-gradient(700px 250px at 80% 20%, rgba(240,194,75,.13), transparent 60%);
+      pointer-events:none;
+    }
+    .hero-inner{position:relative; display:grid; grid-template-columns: 1.1fr .9fr; gap:14px}
+    h1{margin:0 0 8px; font-size:34px; line-height:1.15}
+    .subtitle{margin:0 0 14px; color:var(--muted)}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      text-decoration:none;
+      font-weight:800;
+      min-width: 180px;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(240,194,75,.95), rgba(240,194,75,.78));
+      color: var(--accentText);
+      border-color: rgba(240,194,75,.55);
+    }
+    .btn:hover{transform: translateY(-1px); transition:.15s}
+    .card{
+      margin-top:16px;
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background: rgba(17,26,47,.66);
+      box-shadow: var(--shadow);
+      padding:20px;
+    }
+    .card h2{margin:0 0 10px; font-size:20px}
+    .muted{color:var(--muted)}
+    ul{margin:6px 0 0 18px; color:var(--muted)}
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    .notice{
+      border:1px dashed rgba(240,194,75,.55);
+      background: rgba(240,194,75,.08);
+      border-radius:16px;
+      padding:14px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .notice b{display:block; font-size:16px}
+    .small{font-size:12px; color:var(--muted)}
+    .embed{
+      width:100%;
+      height:560px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      overflow:hidden;
+      background: rgba(255,255,255,.03);
+    }
+    .map{height:340px}
+    iframe{width:100%; height:100%; border:0}
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    [data-lang]{display:none}
+    [data-lang].active{display:block}
+
+    @media (max-width: 860px){
+      .hero-inner{grid-template-columns: 1fr}
+      .two{grid-template-columns: 1fr}
+      h1{font-size:30px}
+      .btn{min-width:160px}
+      .embed{height:520px}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="Stan na dan Kalin">
+      <span class="logo" aria-hidden="true"></span>
+      <span>Stan na dan Kalin</span>
+    </a>
+
+    <div class="menu">
+      <a href="#availability" data-i18n="nav_availability">Dostupnost</a>
+      <a href="#payment" data-i18n="nav_payment">Plaćanje</a>
+      <a href="#checkin" data-i18n="nav_checkin">Check-in</a>
+      <a href="#guide" data-i18n="nav_guide">Preporuke</a>
+      <a href="#location" data-i18n="nav_location">Lokacija</a>
+      <a href="#contact" data-i18n="nav_contact">Kontakt</a>
+
+      <div class="lang" aria-label="Language toggle">
+        <button id="btn-bs" class="active" type="button" onclick="setLang('bs')">BA</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div data-lang="bs" class="active">
+          <h1>Stan na dan Kalin – Bugojno</h1>
+          <p class="subtitle">Privatna rezervacija. Bez platformi. Sigurno plaćanje karticom ili PayPal.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://www.paypal.com/ncp/payment/UHY24L34LWAE4" target="_blank" rel="noopener">Uplata za rezervaciju</a>
+            <a class="btn" href="#availability">Pogledaj dostupnost</a>
+            <a class="btn" href="#checkin">Check-in info</a>
+          </div>
+          <p class="small" style="margin-top:10px;">Napomena: uplata potvrđuje rezervaciju za dogovoreni boravak.</p>
+        </div>
+
+        <div data-lang="en">
+          <h1>Apartment Kalin – Bugojno</h1>
+          <p class="subtitle">Private booking. No platforms. Secure payment by card or PayPal.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://www.paypal.com/ncp/payment/UHY24L34LWAE4" target="_blank" rel="noopener">Pay reservation</a>
+            <a class="btn" href="#availability">View availability</a>
+            <a class="btn" href="#checkin">Check-in info</a>
+          </div>
+          <p class="small" style="margin-top:10px;">Note: payment confirms the reservation for the agreed dates.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:0;">
+        <div data-lang="bs" class="active">
+          <h2 style="margin-top:0;">Brze informacije</h2>
+          <ul>
+            <li><b>Check-in:</b> nakon 14:00</li>
+            <li><b>Check-out:</b> do 11:00</li>
+            <li><b>Plaćanje:</b> kartica ili PayPal</li>
+          </ul>
+          <p class="small" style="margin-top:10px;">Dodaj svoje tačne detalje (Wi-Fi, parking, ključevi).</p>
+        </div>
+        <div data-lang="en">
+          <h2 style="margin-top:0;">Quick info</h2>
+          <ul>
+            <li><b>Check-in:</b> after 14:00</li>
+            <li><b>Check-out:</b> until 11:00</li>
+            <li><b>Payment:</b> card or PayPal</li>
+          </ul>
+          <p class="small" style="margin-top:10px;">Add your exact details (Wi-Fi, parking, keys).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="card" id="about">
+    <div data-lang="bs" class="active">
+      <h2>O apartmanu</h2>
+      <p class="muted">Udoban i potpuno opremljen apartman za kratkoročni boravak u Bugojnu.</p>
+      <div class="two">
+        <div>
+          <ul>
+            <li>1 spavaća soba + dnevni boravak</li>
+            <li>Potpuno opremljena kuhinja</li>
+            <li>Wi-Fi, TV</li>
+            <li>Grijanje / klima</li>
+            <li>Parking u blizini</li>
+          </ul>
+        </div>
+        <div class="muted">
+          <p style="margin-top:0;"><b>Fotografije:</b> dodaj 4–8 slika (dnevni, spavaća, kuhinja, kupatilo).</p>
+          <p class="small">Ako želiš, mogu ti dati verziju sa galeriom slika (bez biblioteka).</p>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang="en">
+      <h2>About the apartment</h2>
+      <p class="muted">A comfortable, fully equipped apartment for short stays in Bugojno.</p>
+      <div class="two">
+        <div>
+          <ul>
+            <li>1 bedroom + living room</li>
+            <li>Fully equipped kitchen</li>
+            <li>Wi-Fi, TV</li>
+            <li>Heating / A/C</li>
+            <li>Parking nearby</li>
+          </ul>
+        </div>
+        <div class="muted">
+          <p style="margin-top:0;"><b>Photos:</b> add 4–8 images (living room, bedroom, kitchen, bathroom).</p>
+          <p class="small">If you want, I can give you a version with an image gallery (no libraries).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVAILABILITY -->
+  <section class="card" id="availability">
+    <div data-lang="bs" class="active">
+      <h2>Dostupnost</h2>
+      <p class="muted">Zauzeti datumi su blokirani. Slobodne datume potvrđujemo porukom/pozivom.</p>
+    </div>
+    <div data-lang="en">
+      <h2>Availability</h2>
+      <p class="muted">Booked dates are blocked. Free dates are confirmed via message/call.</p>
+    </div>
+
+    <!-- Replace YOUR_CALENDAR_ID with your calendar ID from Google Calendar settings -->
+    <div class="embed" aria-label="Calendar">
+      <iframe
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://calendar.google.com/calendar/embed?src=YOUR_CALENDAR_ID&ctz=Europe/Sarajevo&mode=MONTH&showTitle=0&showTabs=0&showCalendars=0&showPrint=0&showDate=1">
+      </iframe>
+    </div>
+
+    <p class="small" style="margin-top:10px;">
+      Replace <b>YOUR_CALENDAR_ID</b> in the iframe URL with your Google Calendar ID.
+    </p>
+  </section>
+
+  <!-- PAYMENT -->
+  <section class="card" id="payment">
+    <div data-lang="bs" class="active">
+      <h2>Plaćanje / Checkout</h2>
+      <p class="muted">Sigurno plaćanje karticom ili PayPal. Uplata potvrđuje rezervaciju.</p>
+      <div class="notice">
+        <div>
+          <b>Uplata za rezervaciju</b>
+          <span class="small">Kartica ili PayPal</span>
+        </div>
+        <a class="btn primary" href="https://www.paypal.com/ncp/payment/UHY24L34LWAE4" target="_blank" rel="noopener">Plati sada</a>
+      </div>
+      <p class="small" style="margin-top:10px;">Ako cijena varira: napravi novi PayPal link za svaku rezervaciju i zamijeni URL.</p>
+    </div>
+
+    <div data-lang="en">
+      <h2>Payment / Checkout</h2>
+      <p class="muted">Secure payment by card or PayPal. Payment confirms the reservation.</p>
+      <div class="notice">
+        <div>
+          <b>Pay reservation</b>
+          <span class="small">Card or PayPal</span>
+        </div>
+        <a class="btn primary" href="https://www.paypal.com/ncp/payment/UHY24L34LWAE4" target="_blank" rel="noopener">Pay now</a>
+      </div>
+      <p class="small" style="margin-top:10px;">If pricing varies: create a new PayPal link per booking and replace the URL.</p>
+    </div>
+  </section>
+
+  <!-- CHECK-IN -->
+  <section class="card" id="checkin">
+    <div data-lang="bs" class="active">
+      <h2>Check-in informacije</h2>
+      <ul>
+        <li><b>Check-in:</b> nakon 14:00</li>
+        <li><b>Check-out:</b> do 11:00</li>
+        <li><b>Ključevi:</b> po dogovoru / self check-in</li>
+        <li><b>Wi-Fi:</b> Kalin_Apt / lozinka: (upiši)</li>
+      </ul>
+    </div>
+
+    <div data-lang="en">
+      <h2>Check-in information</h2>
+      <ul>
+        <li><b>Check-in:</b> after 14:00</li>
+        <li><b>Check-out:</b> until 11:00</li>
+        <li><b>Keys:</b> by arrangement / self check-in</li>
+        <li><b>Wi-Fi:</b> Kalin_Apt / password: (fill in)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="card" id="guide">
+    <div data-lang="bs" class="active">
+      <h2>Preporuke – Bugojno</h2>
+      <div class="two">
+        <div>
+          <p class="muted" style="margin-top:0;"><b>Hrana & kafa</b></p>
+          <ul>
+            <li>Restoran A – tradicionalna kuhinja</li>
+            <li>Restoran B – roštilj / ćevapi</li>
+            <li>Café C – kafa i deserti</li>
+          </ul>
+        </div>
+        <div>
+          <p class="muted" style="margin-top:0;"><b>Aktivnosti</b></p>
+          <ul>
+            <li>Šetnja gradom</li>
+            <li>Izleti u prirodu u okolini</li>
+            <li>Dnevni izleti (planine, rijeke)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang="en">
+      <h2>Recommendations – Bugojno</h2>
+      <div class="two">
+        <div>
+          <p class="muted" style="margin-top:0;"><b>Food & coffee</b></p>
+          <ul>
+            <li>Restaurant A – traditional cuisine</li>
+            <li>Restaurant B – grill / ćevapi</li>
+            <li>Café C – coffee & desserts</li>
+          </ul>
+        </div>
+        <div>
+          <p class="muted" style="margin-top:0;"><b>Things to do</b></p>
+          <ul>
+            <li>City walk</li>
+            <li>Nature trips nearby</li>
+            <li>Day trips (mountains, rivers)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="card" id="location">
+    <div data-lang="bs" class="active"><h2>Lokacija</h2></div>
+    <div data-lang="en"><h2>Location</h2></div>
+
+    <div class="embed map" aria-label="Map">
+      <iframe
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Bugojno%2C%20Bosnia%20and%20Herzegovina&output=embed">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="card" id="contact">
+    <div data-lang="bs" class="active">
+      <h2>Kontakt</h2>
+      <ul>
+        <li><b>Telefon / WhatsApp / Viber:</b> +387 XXX XXX XXX</li>
+        <li><b>Email:</b> tvoj-email@domena.com</li>
+      </ul>
+    </div>
+
+    <div data-lang="en">
+      <h2>Contact</h2>
+      <ul>
+        <li><b>Phone / WhatsApp / Viber:</b> +387 XXX XXX XXX</li>
+        <li><b>Email:</b> your-email@domain.com</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="y"></span> Stan na dan Kalin – Bugojno
+  </footer>
+</main>
+
+<script>
+  const I18N = {
+    bs: {
+      nav_availability: "Dostupnost",
+      nav_payment: "Plaćanje",
+      nav_checkin: "Check-in",
+      nav_guide: "Preporuke",
+      nav_location: "Lokacija",
+      nav_contact: "Kontakt",
+    },
+    en: {
+      nav_availability: "Availability",
+      nav_payment: "Payment",
+      nav_checkin: "Check-in",
+      nav_guide: "Guide",
+      nav_location: "Location",
+      nav_contact: "Contact",
+    }
+  };
+
+  function setLang(lang){
+    document.querySelectorAll("[data-lang]").forEach(el=>{
+      el.classList.toggle("active", el.getAttribute("data-lang") === lang);
+    });
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+      const key = el.getAttribute("data-i18n");
+      el.textContent = I18N[lang][key] || el.textContent;
+    });
+    document.getElementById("btn-bs").classList.toggle("active", lang === "bs");
+    document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    document.documentElement.lang = lang;
+    localStorage.setItem("lang", lang);
+  }
+
+  document.getElementById("y").textContent = new Date().getFullYear();
+  setLang(localStorage.getItem("lang") || "bs");
+</script>
+</body>
+</html>
